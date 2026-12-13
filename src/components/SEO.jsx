@@ -1,20 +1,24 @@
 import { Helmet } from 'react-helmet-async';
-import { profile, contact, githubUser } from '../data/portfolio'; // Adjust path as needed
+import { profile, contact } from '../data/portfolio';
 
 export default function SEO({ 
   title = `${profile.name} | ${profile.role}`, 
   description = profile.lead, 
-  url = "https://onkar-mane.com", // Replace with your actual live domain
+  url = "https://omkar-mane-portfolio.netlify.app", // Your live Netlify URL
   image = "/card.webp" 
 }) {
+  // Safely construct the absolute image URL
+  const cleanUrl = url.endsWith('/') ? url.slice(0, -1) : url;
+  const absoluteImageUrl = `${cleanUrl}${image}`;
+
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": profile.name,
     "jobTitle": profile.role,
     "description": profile.lead,
-    "url": url,
-    "image": `${url}${image}`,
+    "url": cleanUrl,
+    "image": absoluteImageUrl,
     "address": {
       "@type": "PostalAddress",
       "addressLocality": contact.location
@@ -31,20 +35,20 @@ export default function SEO({
       <meta name="author" content={profile.name} />
       <meta name="keywords" content={profile.tech.join(', ')} />
 
-      {/* Open Graph (Facebook / LinkedIn) */}
+      {/* Open Graph (Facebook / LinkedIn / WhatsApp) */}
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content={url} />
-      <meta property="og:image" content={`${url}${image}`} />
+      <meta property="og:url" content={cleanUrl} />
+      <meta property="og:image" content={absoluteImageUrl} />
       <meta property="og:site_name" content={profile.name} />
 
       {/* Twitter Cards */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={`${url}${image}`} />
-      <meta name="twitter:creator" content="@omkar_mane_96" /> {/* From your social data */}
+      <meta name="twitter:image" content={absoluteImageUrl} />
+      <meta name="twitter:creator" content="@omkar_mane_96" />
 
       {/* JSON-LD Structured Data for Google Search */}
       <script type="application/ld+json">
