@@ -208,7 +208,7 @@
   height: 66px;
   border-radius: 50%;
   color: #fff;
-  background: linear-gradient(135deg, #7621B0, #B600A8 60%, #BE4C00);
+  background: linear-gradient(135deg, #00DBDE, #007CF0 60%, #1A2980);
   box-shadow: 0 14px 34px rgba(118, 33, 176, .55);
   transition: transform .4s var(--ease);
 }

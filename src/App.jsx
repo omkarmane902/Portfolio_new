@@ -18,18 +18,28 @@ import ChatBot from "./components/chat/ChatBot.jsx";
 import useTheme from "./hooks/useTheme.js";
 import useLights from "./hooks/useLights.js";
 import { initSmoothScroll } from "./lib/smoothScroll.js";
+import SEO from "./components/SEO.jsx";
 
 export default function App() {
   const { theme, setTheme, toggle } = useTheme();
   const lights = useLights(() => setTheme("dark"));
 
   useEffect(() => initSmoothScroll(), []);
-  useEffect(() => {   // magnetic buttons (mouse only), using the independent `translate` property
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  useEffect(() => {
+    // magnetic buttons (mouse only), using the independent `translate` property
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
     let el = null;
-    const reset = () => { if (el) { el.style.translate = ""; el = null; } };
+    const reset = () => {
+      if (el) {
+        el.style.translate = "";
+        el = null;
+      }
+    };
     const move = (e) => {
-      const t = e.target.closest?.(".btn, .hdr__cta, .foot__mail, .foot__bottom button");
+      const t = e.target.closest?.(
+        ".btn, .hdr__cta, .foot__mail, .foot__bottom button",
+      );
       if (!t) return reset();
       if (el && el !== t) reset();
       el = t;
@@ -39,10 +49,13 @@ export default function App() {
     window.addEventListener("pointermove", move);
     return () => window.removeEventListener("pointermove", move);
   }, []);
-  useEffect(() => { document.body.classList.toggle("lights-off", lights.off); }, [lights.off]);
+  useEffect(() => {
+    document.body.classList.toggle("lights-off", lights.off);
+  }, [lights.off]);
 
   return (
     <>
+      <SEO />
       <Preloader />
       <CursorFollower />
       <ScrollProgress />

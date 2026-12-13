@@ -73,7 +73,7 @@
 }
 
 .skills__cats button.on {
-  background: linear-gradient(120deg, #7621B0, #B600A8);
+  background: linear-gradient(120deg, #11998E, #38EF7D);
   color: #fff;
   border-color: transparent;
   box-shadow: 0 10px 30px rgba(182, 0, 168, .45);
@@ -746,7 +746,7 @@ kbd {
   color: #fff;
   font-weight: 900;
   font-size: 2rem;
-  background: linear-gradient(135deg, #7621B0, #B600A8 60%, #BE4C00);
+  background: linear-gradient(135deg, #00C6FF, #0072FF 60%, #001F54);
   transition: transform .6s var(--ease), border-radius .6s var(--ease);
 }
 
@@ -970,7 +970,14 @@ kbd {
   color: #fff;
   font-weight: 800;
   font-size: 1.5rem;
-  background: conic-gradient(from 0deg, #7621B0, #B600A8, #BE4C00, #7621B0);
+  background: conic-gradient(
+  from 0deg,
+  #0F0C29,
+  #6A00F4,
+  #00D4FF,
+  #FF00C8,
+  #0F0C29
+);
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent);
 }
 

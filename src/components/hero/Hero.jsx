@@ -26,7 +26,7 @@ export default function Hero() {
       <Container className="hero__top">
         <p className="hero__role">{profile.role}</p>
         <h1 className="hero__title">
-          <span className="line"><span style={{ "--d": ".1s" }}>Hi, I’m {profile.name.split(" ")[0]}.</span></span>
+          <span className="line"><span style={{ "--d": ".1s" }}>Hi, I’m {profile.name}.</span></span>
         </h1>
       </Container>
 

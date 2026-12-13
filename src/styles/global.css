@@ -11,7 +11,7 @@
   --accent: #7621b0;
   --accent-2: #be4c00;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --container: 1600px;
+  --container: 1400px;
   --gutter: clamp(16px, 4vw, 32px);
   --section-y: 80px;
 }
@@ -327,6 +327,40 @@ html.lenis body {
 }
 .eyebrow--dark {
   color: #e9c5ff;
-  background: rgba(182, 0, 168, 0.18);
-  border-color: rgba(233, 197, 255, 0.3);
+background: rgba(255, 120, 0, 0.18);
+border-color: rgba(255, 200, 120, 0.3);
+}
+.loader__mark {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader__mark img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Centers the image exactly over the ring */
+  transform: translate(-50%, -50%);
+  
+  /* Adjust size to fit nicely inside the SVG circle */
+  width: 95px; 
+  height: 95px;
+  
+  /* Makes the image a circle and prevents stretching */
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top; /* Keeps the face centered in the circle */
+  
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Ensure the SVG ring stays above the image if you want the pink line visible */
+.loader__mark svg {
+  position: relative;
+  z-index: 3;
+  width: 120px;
+  height: 120px;
 }
